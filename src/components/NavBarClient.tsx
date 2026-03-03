@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 export default function NavBarClient() {
   const pathName = usePathname();
 
-  console.log(pathName === "/appointment");
   return (
     <nav className="bg-neutral-800  border border-white text-xl flex flex-row justify-center gap-5 p-5">
       <Link
