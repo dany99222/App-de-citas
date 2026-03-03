@@ -1,10 +1,14 @@
+import FormAppointment from "@/src/components/FormAppointment";
 
 
 
 export default function page() {
   return (
     <div>
-      apo
+      <section>
+        <FormAppointment />
+      </section>
+      
     </div>
   )
 }
