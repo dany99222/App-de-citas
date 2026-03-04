@@ -2,6 +2,7 @@ import prisma from "@/lib/prisma";
 import { ShemaInputsClients } from "@/src/validations/appointmentsForm";
 import { NextRequest, NextResponse } from "next/server";
 
+// Crear Cita 
 export async function POST(req: NextRequest) {
   const body = await req.json();
 
@@ -20,3 +21,4 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ appointment }, { status: 201 });
 }
+
