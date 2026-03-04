@@ -8,28 +8,19 @@ export const ShemaInputsClients = z.object({
     .min(5, "Mas de 5 caracteres")
     .max(100, "El nombre debe tener menos caracteres"),
   direction: z.string().trim().min(10, { message: "Minimo 10 caracteres" }),
-  cita: z   
+  cita: z
     .string()
     .refine(
-      (val) => {
-        // Validar que sea una fecha válida
-        const date = new Date(val);
-        return !isNaN(date.getTime()); // true si es válida
-      },
-      {
-        message: "Fecha y hora inválidas",
-      },
+      (val) => !isNaN(new Date(val).getTime()),
+      { message: "Fecha y hora inválidas" }
     )
     .refine(
-      (val) => {
-        const date = new Date(val);
-        return date > new Date(); // no permitir fechas pasadas
-      },
-      {
-        message: "La cita debe ser en el futuro",
-      },
+      (val) => new Date(val) > new Date(),
+      { message: "La cita debe ser en el futuro" }
     ),
   gender: genderSchema,
+  description: z.string().trim().min(10, "Minimo 10 caracteres").optional(), // ← nuevo
 });
 
 export type typeInputsClients = z.infer<typeof ShemaInputsClients>;
+export type typeInfoPersonas = z.infer<typeof ShemaInputsClients>;

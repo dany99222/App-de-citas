@@ -18,6 +18,7 @@ tomorrow.setDate(today.getDate() + 1);
       gte: today,
       lt: tomorrow,
     },
+    status: "pending" 
   },
 });
 if(appointments.length === 0) return <p className="text-center text-white text-4xl">No hay Citas Hoy </p>
@@ -34,7 +35,7 @@ if(appointments.length === 0) return <p className="text-center text-white text-4
             <p className="text-sm text-slate-600">{DateRes(appointment.cita)}</p>
             <p className="text-sm text-slate-600 bg-amber-300 p-2 rounded-2xl">{appointment.gender}</p>
             <div className="flex flex-row gap-1 lg:gap-2">
-              <Link className="inline" href={""}>
+              <Link className="inline" href={`/appointment/${appointment.id}/ver`}>
                 {" "}
                 <PencilIcon className="w-6 text-blue-500" />{" "}
               </Link>

@@ -76,6 +76,15 @@ export default function FormAppointment() {
             {...register("cita")}
             id="cita"
           />
+          <label htmlFor="description">Descripción</label>
+          <textarea
+            className="p-2 rounded-sm bg-white"
+            {...register("description")}
+            placeholder="Describe los síntomas..."
+          />
+          {errors.description && (
+            <p className="text-red-500 text-sm">{errors.description.message}</p>
+          )}
           <label htmlFor="cita">Genero</label>
           <select {...register("gender")} className="p-2 bg-white">
             <option value="" disabled>
