@@ -5,12 +5,13 @@ import {
   typeInputsClients,
 } from "../validations/appointmentsForm";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "react-toastify";
 
 export default function FormAppointment() {
   const {
     register,
     handleSubmit,
-    
+    reset,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(ShemaInputsClients),
@@ -21,7 +22,20 @@ export default function FormAppointment() {
   
  
 
-  const onSubmit: SubmitHandler<typeInputsClients> = (data) =>console.log(data);
+  const onSubmit: SubmitHandler<typeInputsClients> = async (data) => {
+  const res = await fetch("/api/appointment", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+console.log(res)
+  if (res.ok) {
+    toast.success("Creato correctamente")
+    reset()
+  } else {
+    toast.error("Error al ingresar registro")
+  }
+};
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="max-w-3xl mx-auto bg-neutral-200 p-8 rounded">
