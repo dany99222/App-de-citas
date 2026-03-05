@@ -6,7 +6,7 @@ export default function BtnFinalizar({ id }: { id: number }) {
   const router = useRouter();
 
   const handleFinish = async () => {
-    await fetch(`/api/appointment/${id}`, { method: "PATCH" });
+    await fetch(`/api/appointment/${id}/finish`, { method: "PATCH" });
     router.refresh();
     toast.success("Finalizado Correctamente")
   };

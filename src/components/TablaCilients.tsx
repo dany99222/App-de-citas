@@ -1,9 +1,9 @@
 import prisma from "@/lib/prisma";
-import { EyeIcon, PencilIcon, TrashIcon } from "@heroicons/react/16/solid";
 import { DateRes } from "../utils/fecha";
 import Heading from "./Heading";
-import { CheckBadgeIcon } from "@heroicons/react/24/solid";
+
 import Link from "next/link";
+import BtnEliminar from "./BtnEliminarCita";
 
 export default async function TablaCilients() {
 const today = new Date();
@@ -18,7 +18,10 @@ tomorrow.setDate(today.getDate() + 1);
       gte: today,
       lt: tomorrow,
     },
-    status: "pending" 
+    status: "pending",
+  },
+  orderBy: {
+    cita: "asc", 
   },
 });
 if(appointments.length === 0) return <p className="text-center text-white text-4xl">No hay Citas Hoy </p>
@@ -33,24 +36,14 @@ if(appointments.length === 0) return <p className="text-center text-white text-4
           >
             <h3 className="text-lg">{appointment.name}</h3>
             <p className="text-sm text-slate-600">{DateRes(appointment.cita)}</p>
-            <p className="text-sm text-slate-600 bg-amber-300 p-2 rounded-2xl">{appointment.gender}</p>
-            <div className="flex flex-row gap-1 lg:gap-2">
-              <Link className="inline" href={`/appointment/${appointment.id}/ver`}>
+            <div className="flex flex-row items-center gap-1 lg:gap-2 border border-slate-200 p-2">
+              <Link className="bg-sky-800 rounded hover:bg-sky-600 transition-colors   text-white py-2 px-5"  href={`/appointment/${appointment.id}/ver`}>
                 {" "}
-                <PencilIcon className="w-6 text-blue-500" />{" "}
+               Ver
+                
               </Link>
-              <button>
-                {" "}
-                <TrashIcon className="w-6 text-red-500" />{" "}
-              </button>
-              <button>
-                {" "}
-                <EyeIcon className="w-6 text-amber-600" />{" "}
-              </button>
-              <button>
-                {" "}
-                <CheckBadgeIcon className="w-6 text-cyan-700" />{" "}
-              </button>
+              <BtnEliminar id={appointment.id} />
+             <Link className="rounded bg-amber-600 hover:bg-amber-500 text-white py-2 px-3" href={`/appointment/${appointment.id}/edit`}>Editar</Link>
             </div>
           </div>
         ))}
