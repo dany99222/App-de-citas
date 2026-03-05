@@ -1,9 +1,10 @@
-import Link from "next/link";
+
 import { Appointment } from "../generated/prisma/client";
 import { DateRes } from "../utils/fecha";
 import { genderMap, statusMap } from "../utils/utils/maps";
-import { ArrowLeftIcon } from "@heroicons/react/20/solid";
+
 import BtnFinish from "./BtnFinish";
+import BtnRegresar from "./BtnRegresar";
 
 type UsuarioProps = {
   usuario: Appointment;
@@ -46,12 +47,7 @@ export default function TarjetaVer({ usuario }: UsuarioProps) {
       <p className="text-center text-neutral-300">{DateRes(usuario.cita)}</p>
       <p className="text-center ">{usuario.description}</p>
       <div className="flex justify-around items-center my-5">
-        <Link
-          className="bg-blue-600 hover:bg-blue-500 transition-colors rounded-sm text-white py-2 px-4 "
-          href={"/appointment"}
-        >
-          <ArrowLeftIcon className="w-10" />
-        </Link>
+        <BtnRegresar />
         {usuario.status === "pending" && <BtnFinish id={usuario.id} />}
       </div>
     </div>

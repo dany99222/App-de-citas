@@ -26,16 +26,16 @@ tomorrow.setDate(today.getDate() + 1);
 });
 if(appointments.length === 0) return <p className="text-center text-white text-4xl">No hay Citas Hoy </p>
   return (
-    <section className="mt-5 mx-auto">
+    <section className="mt-5 mx-auto  ">
       <Heading>Citas Hoy</Heading>
-      <div className="block w-full  gap-2 justify-center items-center my-5 ">
+      <div className="w-full  gap-2 justify-center items-center my-5 h-96 overflow-y-scroll ">
         {appointments.map((appointment) => (
           <div
             key={appointment.id}
-            className="w-full flex flex-row justify-between items-center bg-slate-300 font-bold text-slate-800 gap-2 p-5"
+            className="w-full flex flex-col lg:flex-row justify-between items-center bg-slate-300 hover:bg-slate-200 transition-colors font-bold text-slate-800 gap-2 p-5"
           >
             <h3 className="text-lg">{appointment.name}</h3>
-            <p className="text-sm text-slate-600">{DateRes(appointment.cita)}</p>
+            <p className="text-sm text-slate-600 ">{DateRes(appointment.cita)}</p>
             <div className="flex flex-row items-center gap-1 lg:gap-2 border border-slate-200 p-2">
               <Link className="bg-sky-800 rounded hover:bg-sky-600 transition-colors   text-white py-2 px-5"  href={`/appointment/${appointment.id}/ver`}>
                 {" "}
