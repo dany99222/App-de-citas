@@ -1,6 +1,5 @@
 "use client";
-import { BookOpenIcon } from "@heroicons/react/16/solid";
-import { QuestionMarkCircleIcon } from "@heroicons/react/20/solid";
+import { BookOpenIcon, ClockIcon } from "@heroicons/react/16/solid";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -21,7 +20,7 @@ export default function NavBarClient() {
         className={`${historial ? "text-green-600" : "text-gray-400"} flex justify-center items-center  hover:text-green-400`}
         href={"/appointment/historial"}
       >
-        <QuestionMarkCircleIcon className="w-10" />{" "}
+        <ClockIcon className="w-10" />{" "}
         <span className="hidden md:block">Historial</span>{" "}
       </Link>
       
