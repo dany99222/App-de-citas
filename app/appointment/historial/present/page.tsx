@@ -23,11 +23,10 @@ export default async function HistorialPresente({
       take: LIMIT,
       orderBy: { cita: "desc" },
       where: {
-        status: "pending"
-      }
+        status: "pending",
+      },
     }),
-     prisma.appointment.count({ where: { status: "pending" } }),
-
+    prisma.appointment.count({ where: { status: "pending" } }),
   ]);
 
   const totalPages = Math.ceil(total / LIMIT);
@@ -37,9 +36,14 @@ export default async function HistorialPresente({
       <h2 className="text-3xl text-white font-bold text-center">
         Proximas Citas
       </h2>
-      <TableHostorialPast usuarios={usuarios} />
-      <Paginacion page={page} totalPages={totalPages} />
-      
+      {!usuarios ? (
+        <>
+          <TableHostorialPast usuarios={usuarios} />
+          <Paginacion page={page} totalPages={totalPages} />
+        </>
+      ) : (
+        <p className="text-center p-5 text-gray-400">No hay informacion aun</p>
+      )}
     </div>
   );
 }
