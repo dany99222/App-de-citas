@@ -36,7 +36,7 @@ export default async function HistorialPresente({
       <h2 className="text-3xl text-white font-bold text-center">
         Proximas Citas
       </h2>
-      {!usuarios ? (
+      {usuarios ? (
         <>
           <TableHostorialPast usuarios={usuarios} />
           <Paginacion page={page} totalPages={totalPages} />
