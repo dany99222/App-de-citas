@@ -14,7 +14,7 @@ export default function FormAppointment() {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(ShemaInputsClients),
     defaultValues: {
@@ -97,7 +97,8 @@ export default function FormAppointment() {
         </div>
       </fieldset>
       <button
-        className="w-full mt-5 cursor-pointer bg-green-600 p-2 text-white font-bold uppercase hover:opacity-90 transition-colors rounded"
+          disabled={isSubmitting}
+        className="w-full mt-5 cursor-pointer bg-green-600 p-2 text-white font-bold uppercase hover:opacity-90 transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed"
         type="submit"
       >
         Enviar

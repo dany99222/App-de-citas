@@ -2,8 +2,17 @@ import prisma from "@/lib/prisma";
 import { DateRes } from "../utils/fecha";
 import Link from "next/link";
 import BtnEliminarCita from "./BtnEliminarCita";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
 export default async function TablaCilients() {
+   // 1. Obtener sesión
+  const session = await auth.api.getSession({
+    headers: await headers()
+  })
+
+  if (!session) return null
+
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -12,6 +21,7 @@ export default async function TablaCilients() {
 
   const appointments = await prisma.appointment.findMany({
     where: {
+      userId: session.user.id, 
       cita: { gte: today, lt: tomorrow },
       status: "pending",
     },

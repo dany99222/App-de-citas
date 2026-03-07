@@ -23,7 +23,7 @@ export default function FormRegister() {
     handleSubmit,
     reset,
     setError,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(shemaRegister),
     defaultValues: initialvalues,
@@ -129,8 +129,9 @@ export default function FormRegister() {
         </fieldset>
         <input
           type="submit"
-          value="Crear Cuenta"
-          className="block mt-5 p-2 bg-blue-700 w-full text-white font-semibold rounded hover:bg-blue-800 transition-colors cursor-pointer"
+      value={isSubmitting ? "Cargando..." : "Registrar"}
+          disabled={isSubmitting}
+          className="block mt-5 p-2 bg-blue-700 w-full text-white font-semibold rounded hover:bg-blue-800 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         />
         {serverError && (
           <p className="text-red-500 text-sm text-center">{serverError}</p>

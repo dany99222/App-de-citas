@@ -17,7 +17,7 @@ export default function FormNota({ appointmentId, onSuccess }: Props) {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<NotaForm>({
     resolver: zodResolver(notaSchema),
     defaultValues: {
@@ -55,8 +55,9 @@ export default function FormNota({ appointmentId, onSuccess }: Props) {
       )}
 
       <button
+          disabled={isSubmitting}
+        className="w-full mt-5 cursor-pointer bg-green-600 p-2 text-white font-bold uppercase hover:opacity-90 transition-colors rounded disabled:opacity-50 disabled:cursor-not-allowed"
         type="submit"
-        className="bg-green-600 cursor-pointer hover:bg-green-500 text-white py-2 px-4 rounded"
       >
         Agregar Nota
       </button>

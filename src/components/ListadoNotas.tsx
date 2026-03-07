@@ -1,15 +1,26 @@
 import prisma from "@/lib/prisma"
-import { DateRes } from "../utils/fecha";
-
-
+import { auth } from "@/lib/auth"
+import { headers } from "next/headers"
+import { DateRes } from "../utils/fecha"
 
 export default async function ListadoNotas({ id }: { id: number }) {
-  const notas = await prisma.nota.findMany({
-    where: { appointmentId: id },
-    orderBy: { createdAt: "desc" },
-  });
+  const session = await auth.api.getSession({
+    headers: await headers()
+  })
 
-  if (notas.length === 0) return <p className="text-neutral-400 text-center">Sin notas</p>;
+  if (!session) return null
+
+  const notas = await prisma.nota.findMany({
+    where: {
+      appointmentId: id,
+      appointment: {
+        userId: session.user.id // ← solo notas de citas del usuario
+      }
+    },
+    orderBy: { createdAt: "desc" },
+  })
+
+  if (notas.length === 0) return <p className="text-neutral-400 text-center">Sin notas</p>
 
   return (
     <div className="flex flex-col gap-2 mt-4">
@@ -20,5 +31,5 @@ export default async function ListadoNotas({ id }: { id: number }) {
         </div>
       ))}
     </div>
-  );
+  )
 }
