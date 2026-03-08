@@ -2,6 +2,7 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
 
 export default function GraficaCitas({ data }: { data: { dia: string, citas: number }[] }) {
+  console.log(data)
   return (
     <ResponsiveContainer width="100%" height={300}>
       <BarChart data={data}>

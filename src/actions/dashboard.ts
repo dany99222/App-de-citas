@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma"
 import { headers } from "next/headers"
 
 export async function getDashboardData() {
+  
   const session = await auth.api.getSession({
     headers: await headers()
   })
