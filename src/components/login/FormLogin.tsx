@@ -38,7 +38,7 @@ export default function FormRegister() {
       {
         onSuccess: (ctx) => {
           toast.success(`Bienvenido ${ctx.data.user.name}`);
-          router.push("/appointment");
+          router.push("/dashboard");
           reset();
         },
         onError: (ctx) => {

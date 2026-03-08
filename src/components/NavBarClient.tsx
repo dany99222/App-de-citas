@@ -1,5 +1,5 @@
 "use client";
-import { BookOpenIcon, ClockIcon } from "@heroicons/react/16/solid";
+import { BookOpenIcon, ClockIcon, WindowIcon } from "@heroicons/react/16/solid";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BtnCerrar from "./BtnCerrar";
@@ -8,6 +8,7 @@ import NameUser from "./NameUser";
 export default function NavBarClient() {
   const pathName = usePathname();
   const historial = pathName.startsWith(`/appointment/historial`);
+  const historialDashboard = pathName.startsWith(`/dashboard`);
 
   return (
     <nav className="bg-neutral-800 flex-col items-center  border border-white text-xl flex sm:flex-row justify-between gap-5 p-5">
@@ -25,6 +26,13 @@ export default function NavBarClient() {
         >
           <ClockIcon className="w-10" />{" "}
           <span className="hidden md:block">Historial</span>{" "}
+        </Link>
+        <Link
+          className={`${historialDashboard ? "text-green-600" : "text-gray-400"} flex justify-center items-center  hover:text-green-400`}
+          href={"/dashboard"}
+        >
+          <WindowIcon className="w-10" />{" "}
+          <span className="hidden md:block">Dashboard</span>{" "}
         </Link>
       </div>
 
