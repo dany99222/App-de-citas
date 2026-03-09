@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📅 CitasPro
 
-## Getting Started
+App web para la gestión y administración de citas. Permite registrar pacientes, agendar citas, agregar notas por cita y llevar un historial completo — todo con autenticación multi-usuario para que cada profesional gestione sus propios datos de forma independiente.
 
-First, run the development server:
+## 🚀 Demo
+
+> Crea tu propia cuenta en `/register` para comenzar.
+
+## ✨ Funcionalidades
+
+- **Autenticación completa** — registro, login y cierre de sesión con Better Auth
+- **Multi-usuario** — cada usuario solo ve y gestiona sus propias citas
+- **Gestión de citas** — crear, editar, finalizar y eliminar citas
+- **Notas por cita** — agrega notas internas a cada cita
+- **Historial** — visualiza citas pasadas y próximas con paginación
+- **Dashboard** — resumen con tarjetas de estadísticas y gráfica de citas por día
+- **Protección de rutas** — acceso restringido a usuarios autenticados
+
+## 🛠️ Stack
+
+| Tecnología | Uso |
+|---|---|
+| Next.js 16 | Framework principal |
+| TypeScript | Tipado estático |
+| Prisma 7 | ORM para base de datos |
+| PostgreSQL (Neon) | Base de datos |
+| Better Auth | Autenticación |
+| Zod | Validación de schemas |
+| React Hook Form | Manejo de formularios |
+| Recharts | Gráficas del dashboard |
+| Tailwind CSS | Estilos |
+| shadcn/ui | Componentes de UI |
+
+## 📦 Instalación
 
 ```bash
+# Clonar repositorio
+git clone https://github.com/dany99222/citas.git
+cd citas
+
+# Instalar dependencias
+npm install
+
+# Configurar variables de entorno
+cp .env.example .env
+# Edita .env con tus credenciales
+
+# Generar cliente de Prisma
+npx prisma generate
+
+# Ejecutar migraciones
+npx prisma migrate dev
+
+# Iniciar en desarrollo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔑 Variables de entorno
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Crea un archivo `.env` con las siguientes variables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+DATABASE_URL=tu_url_de_postgresql
+BETTER_AUTH_SECRET=tu_secret
+BETTER_AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
 
-## Learn More
+## 📁 Estructura del proyecto
 
-To learn more about Next.js, take a look at the following resources:
+```
+├── app/
+│   ├── (auth)/          # Rutas públicas: login y register
+│   ├── api/             # API Routes
+│   ├── appointment/     # Gestión de citas
+│   └── dashboard/       # Dashboard con estadísticas
+├── lib/
+│   ├── auth.ts          # Configuración Better Auth
+│   ├── auth-client.ts   # Cliente de autenticación
+│   └── prisma.ts        # Instancia de Prisma
+├── src/
+│   ├── actions/         # Server actions
+│   ├── components/      # Componentes reutilizables
+│   └── validations/     # Schemas de Zod
+└── prisma/
+    └── schema.prisma    # Modelos de la BD
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 👤 Autor
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**dany99222** — [GitHub](https://github.com/dany99222)
